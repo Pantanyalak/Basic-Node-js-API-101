@@ -1,16 +1,16 @@
-const   express=require("express");
-const   app=express();
+const   express = require("express");
+const   app = express();
 
 app.use(express.json());
 
-let users= [];
+let users = [];
 
 app.get("/users", (req,res) => {
     res.json(users);
 });
 
 app.post("/users", (req,res) => {
-    const   name=req.body.name;
+    const   name = req.body.name;
     users.push(name);
     res.json({ message:"added", users });
 });
